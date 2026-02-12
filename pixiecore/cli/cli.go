@@ -80,6 +80,7 @@ func serverConfigFlags(cmd *cobra.Command) {
 	cmd.Flags().String("ipxe-ipxe", "", "Path to an iPXE binary for chainloading from another iPXE")
 	cmd.Flags().String("ipxe-efi32", "", "Path to an iPXE binary for 32-bit UEFI")
 	cmd.Flags().String("ipxe-efi64", "", "Path to an iPXE binary for 64-bit UEFI")
+	cmd.Flags().String("ipxe-efi-arm64", "", "Path to an iPXE binary for ARM 64-bit UEFI")
 
 	// Development flags, hidden from normal use.
 	cmd.Flags().String("ui-assets-dir", "", "UI assets directory (used for development)")
@@ -174,6 +175,10 @@ func serverFromFlags(cmd *cobra.Command) *pixiecore.Server {
 	if err != nil {
 		fatalf("Error reading flag: %s", err)
 	}
+	ipxeEFIARM64, err := cmd.Flags().GetString("ipxe-efi-arm64")
+	if err != nil {
+		fatalf("Error reading flag: %s", err)
+	}
 
 	if httpPort <= 0 {
 		fatalf("HTTP port must be >0")
@@ -202,6 +207,9 @@ func serverFromFlags(cmd *cobra.Command) *pixiecore.Server {
 	if ipxeEFI64 != "" {
 		ret.Ipxe[pixiecore.FirmwareEFI64] = mustFile(ipxeEFI64)
 		ret.Ipxe[pixiecore.FirmwareEFIBC] = ret.Ipxe[pixiecore.FirmwareEFI64]
+	}
+	if ipxeEFIARM64 != "" {
+		ret.Ipxe[pixiecore.FirmwareEFIARM64] = mustFile(ipxeEFIARM64)
 	}
 
 	if timestamps {

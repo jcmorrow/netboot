@@ -51,6 +51,8 @@ const (
 	ArchIA32 Architecture = iota
 	// ArchX64 is a 64-bit x86 machine (aka amd64 aka X64).
 	ArchX64
+	// ARM
+	ArchARM64
 )
 
 func (a Architecture) String() string {
@@ -59,6 +61,8 @@ func (a Architecture) String() string {
 		return "IA32"
 	case ArchX64:
 		return "X64"
+	case ArchARM64:
+		return "ARM64"
 	default:
 		return "Unknown architecture"
 	}
@@ -148,6 +152,7 @@ const (
 	FirmwareEFI64                         // 64-bit x86 processor running EFI
 	FirmwareEFIBC                         // 64-bit x86 processor running EFI
 	FirmwareX86Ipxe                       // "Classic" x86 BIOS running iPXE (no UNDI support)
+	FirmwareEFIARM64											// ARM
 	FirmwarePixiecoreIpxe                 // Pixiecore's iPXE, which has replaced the underlying firmware
 )
 
